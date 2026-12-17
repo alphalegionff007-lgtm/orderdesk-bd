@@ -1,0 +1,70 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f3f7f6">
+  <meta name="description" content="OrderDesk BD is a synthetic e-commerce order fulfillment demo.">
+  <title>OrderDesk BD | Fulfillment dashboard</title>
+  <link rel="stylesheet" href="./styles.css">
+  <script type="module" src="./app.js"></script>
+</head>
+<body>
+  <a class="skip" href="#main">Skip to dashboard</a>
+  <header class="mast">
+    <div class="shell mast-inner">
+      <div class="brand">
+        <span class="brand-mark" aria-hidden="true">OD</span>
+        <div><strong>OrderDesk BD</strong><small>SK IT SOLUTIONS</small></div>
+      </div>
+      <span class="demo">Demo environment</span>
+    </div>
+  </header>
+  <main class="shell" id="main">
+    <section class="hero" aria-labelledby="title">
+      <p class="kicker">OPERATIONS / BANGLADESH</p>
+      <h1 id="title">Fulfillment dashboard</h1>
+      <p>Track sample orders from packing to delivery. Changes are for this demo only and reset when the server restarts.</p>
+    </section>
+    <section aria-labelledby="overview">
+      <h2 id="overview" class="sr-only">Order overview</h2>
+      <dl class="metrics">
+        <div class="metric"><dt>All orders</dt><dd id="m-total">–</dd></div>
+        <div class="metric"><dt>Awaiting packing</dt><dd id="m-pending">–</dd></div>
+        <div class="metric"><dt>Packed or shipped</dt><dd id="m-moving">–</dd></div>
+        <div class="metric accent"><dt>Delivered</dt><dd id="m-delivered">–</dd></div>
+      </dl>
+    </section>
+    <section class="panel" aria-labelledby="order-heading">
+      <header class="panel-head">
+        <div><p class="kicker">ORDER QUEUE</p><h2 id="order-heading">Sample orders</h2></div>
+        <div class="controls">
+          <label for="filter">Fulfillment status</label>
+          <select id="filter">
+            <option value="all">All statuses</option>
+            <option value="pending">Pending</option>
+            <option value="packed">Packed</option>
+            <option value="shipped">Shipped</option>
+            <option value="delivered">Delivered</option>
+          </select>
+        </div>
+      </header>
+      <div id="notice" class="notice" hidden>
+        <p id="error" role="alert"></p><button id="retry" class="secondary" type="button">Refresh orders</button>
+      </div>
+      <p id="activity" class="sr-only" role="status" aria-live="polite"></p>
+      <p id="empty" class="empty">Loading sample orders…</p>
+      <p id="table-hint" class="table-hint" hidden>Scroll sideways to see all columns.</p>
+      <div id="table-wrap" class="table-wrap" role="region" aria-label="Orders table" hidden>
+        <table>
+          <caption class="sr-only">Sample orders with destination, amount, status, and next step</caption>
+          <thead><tr><th scope="col">Order / product</th><th scope="col">City</th><th scope="col">Total</th><th scope="col">Status</th><th scope="col">Next step</th></tr></thead>
+          <tbody id="order-rows"></tbody>
+        </table>
+      </div>
+      <footer class="panel-foot"><span id="count"></span><span>Synthetic records · BDT</span></footer>
+    </section>
+  </main>
+  <footer class="shell site-foot">OrderDesk BD <span>·</span> A software demo by SK IT SOLUTIONS</footer>
+</body>
+</html>
